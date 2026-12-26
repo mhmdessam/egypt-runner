@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اجري يا نجم</title>
+<meta name="claude:search" content="A colourful cartoon endless runner game in Egyptian Arabic for a phone held upright. Swipe or use the arrow keys to change lanes, jump and slide, collect coins and stars, and beat a boss every five levels. It has 20 levels on a map through Cairo streets, the pyramids, the Nile at sunset and the city at night, in the style of Subway Surfers or Temple Run.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#120a4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Lalezar&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--deep:#1a1055;--sun:#ffd23f;--red:#f0433a;--ol:#2b1a1c;--d:Lalezar,"Cairo","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#0d0736;overscroll-behavior:none}
+body{display:grid;place-items:center;font:600 16px/1.5 Cairo,"Segoe UI",Tahoma,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 50% 40%,#2a2bd0,#0d0736 70%)}
+[hidden]{display:none!important}
+#stage{position:relative;overflow:hidden;container-type:size;background:#120a4a}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+button{font:400 6cqw/1.1 var(--d);color:#fff;border:0;cursor:pointer;background:none}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:3px}
+.ic{width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.3em}
+.btn{display:block;width:100%;min-height:13.5cqw;padding:2.6cqw 4cqw 2cqw;border-radius:5cqw;border:.8cqw solid var(--ol);background:linear-gradient(#ff7a5c,#ff7a5c 46%,#f0433a 46%);box-shadow:0 1.5cqw 0 #8c1a1f;text-shadow:0 .5cqw 0 rgba(43,26,28,.55);transition:transform .08s}
+.btn:active{transform:translateY(1.2cqw);box-shadow:0 .3cqw 0 #8c1a1f}
+.btn.y{background:linear-gradient(#ffe27a,#ffe27a 46%,#ffc62b 46%);box-shadow:0 1.5cqw 0 #a8650a;color:#4a2208;text-shadow:none}
+.btn.b{background:linear-gradient(#5cc4ff,#5cc4ff 46%,#2f8fe8 46%);box-shadow:0 1.5cqw 0 #144a8c}
+.scr{position:absolute;inset:0;z-index:3}
+#title{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:4.5cqh 8cqw 3.5cqh;text-align:center;pointer-events:none}
+#title>*{pointer-events:auto}
+h1{font:400 19cqw/1.22 var(--d);color:var(--sun);-webkit-text-stroke:2.6cqw var(--ol);paint-order:stroke fill;filter:drop-shadow(0 1.4cqw 0 #c4342f)}
+#hello{text-wrap:balance;margin-top:3cqw;font-size:max(15px,4.3cqw);font-weight:800;text-shadow:0 2px 6px #120a4a}
+#title nav{width:78cqw}.two{display:flex;gap:3cqw;margin-top:4cqw}
+.lnk{flex:1;min-height:44px;font:800 max(14px,3.9cqw)/1.2 Cairo,Tahoma,sans-serif;border-radius:4cqw;background:rgba(18,10,74,.82);border:2px solid rgba(255,255,255,.35)}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86cqw;max-height:96cqh;overflow:auto;padding:6cqw;border-radius:8cqw;background:var(--deep);border:1cqw solid var(--sun);box-shadow:0 0 0 1cqw var(--ol),0 5cqw 12cqw rgba(0,0,0,.5);text-align:center}
+.veil{background:rgba(13,7,54,.62)}
+h2{font:400 11cqw/1.1 var(--d);color:var(--sun);overflow-wrap:anywhere}
+.card .btn{margin-top:4.4cqw}
+label.f{display:block;text-align:start;font-weight:800;margin:4cqw 0 1.6cqw;font-size:max(15px,4.2cqw)}
+input[type=text]{width:100%;height:14cqw;min-height:46px;border-radius:4cqw;border:.7cqw solid var(--ol);background:#fff;color:#1a1055;font:800 max(16px,5cqw) Cairo,Tahoma,sans-serif;padding:0 4cqw;user-select:text;-webkit-user-select:text}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;width:100%;text-align:start;font-weight:800;margin:4cqw 0 1.6cqw;font-size:max(15px,4.2cqw)}
+.gs{display:flex;gap:3cqw}.gs label{flex:1;position:relative;height:15cqw;min-height:48px;display:grid;place-items:center;border-radius:4cqw;background:#33268a;border:.7cqw solid #5a4aa8;font:400 6.4cqw var(--d);cursor:pointer}
+.gs input{position:absolute;opacity:0;inset:0}.gs label:has(:checked){background:var(--sun);color:#4a2208;border-color:#fff}
+.sm{font-size:max(13px,3.4cqw);color:#c9c4f5;margin-top:3cqw}#perr{color:#ffb0a8;font-weight:800;min-height:1.5em;margin-top:2cqw;font-size:max(14px,3.8cqw)}
+#map{background:#0c0b36;display:flex;flex-direction:column}
+#map header{display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:3cqw 4cqw;background:var(--deep);border-bottom:.8cqw solid var(--sun);z-index:2}
+#map header h2{font-size:7cqw}#tot{font-weight:800;font-size:max(14px,4cqw);white-space:nowrap}
+.sq{width:12cqw;height:12cqw;min-width:44px;min-height:44px;border-radius:3.6cqw;background:#2f8fe8;border:.7cqw solid var(--ol);display:grid;place-items:center;flex:none;padding:0}.sq svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#mapin{flex:1;overflow-y:auto;overscroll-behavior:contain;position:relative;scrollbar-width:none}
+.wd{position:relative;height:160cqw;overflow:hidden}.wd canvas{position:absolute;inset:0 0 auto;width:100%}.wd .dc{height:100%}.wd svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wd path{fill:none;stroke:#fff6dc;stroke-width:3.4;stroke-dasharray:.1 5.4;stroke-linecap:round;filter:drop-shadow(0 .6px 0 rgba(43,26,28,.7))}
+.wd h3{position:absolute;top:2.5cqw;inset-inline-start:3cqw;font:400 6cqw/1 var(--d);background:var(--ol);color:var(--sun);padding:2.4cqw 4cqw 1.6cqw;border-radius:3cqw;z-index:1}
+.nd{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;padding:0;width:34cqw;z-index:1}
+.nd b{display:grid;place-items:center;width:17cqw;height:17cqw;border-radius:50%;font-weight:400;font-size:9cqw;padding-top:1cqw;background:radial-gradient(circle at 35% 28%,#ff9d7c,#f0433a 60%);border:1cqw solid #fff;box-shadow:0 1.6cqw 0 #8c1a1f,0 0 0 .7cqw var(--ol);text-shadow:0 .5cqw 0 rgba(43,26,28,.6)}
+.nd.bs b{width:22cqw;height:22cqw;border-radius:7cqw;background:radial-gradient(circle at 35% 28%,#d08cff,#7a2fd0 60%);box-shadow:0 1.6cqw 0 #3f1478,0 0 0 .7cqw var(--ol)}
+.nd.lk b{background:#565a80;box-shadow:0 1.6cqw 0 #2f3252,0 0 0 .7cqw var(--ol);border-color:#a7acd0;padding:0}
+.nd.now b{background:radial-gradient(circle at 35% 28%,#fff0a0,#ffc62b 60%);color:#4a2208;text-shadow:none;animation:pu 1s infinite alternate ease-in-out}
+.nd i{font:800 max(13px,3.5cqw)/1.2 Cairo,Tahoma,sans-serif;background:rgba(43,26,28,.88);border-radius:2.4cqw;padding:.8cqw 2.4cqw;margin-top:2.4cqw}
+.nd .s3{margin:-2cqw 0 -1.4cqw;font-size:4.4cqw;z-index:1;white-space:nowrap}@keyframes pu{to{transform:scale(1.1)}}
+.wn{font-weight:800;color:#c9c4f5;font-size:max(14px,4cqw)}.ln{font:400 7cqw/1.2 var(--d)}.bn{font:400 6.4cqw/1.2 var(--d);color:#ff9ec0}#bc{width:48cqw;margin-top:1cqw}
+.goal{display:flex;gap:3cqw;margin:3cqw 0}.goal span{flex:1;background:#33268a;border-radius:4cqw;padding:2.4cqw 1cqw;font-weight:800;font-size:max(14px,4cqw);white-space:nowrap}.goal b{font:400 7.4cqw/1.1 var(--d);color:var(--sun);margin-inline-start:.2em}
+#in ul{list-style:none;text-align:start;font-weight:800;font-size:max(14px,4cqw);display:grid;gap:1.6cqw}#in li .ic{margin-inline-end:.5em}
+.bst{color:var(--sun);font-weight:800;margin-top:2.4cqw;font-size:max(14px,4cqw)}
+.face{width:38cqw;height:38cqw;margin:-2cqw auto -1cqw;display:block}.big{font-size:14cqw;display:block;line-height:1.35;white-space:nowrap}.big img:nth-child(2){transform:translateY(-.14em) scale(1.18)}.big img{animation:st .5s backwards cubic-bezier(.3,1.7,.5,1)}.big img:nth-child(2){animation-delay:.2s}.big img:nth-child(3){animation-delay:.4s}@keyframes st{from{opacity:0;transform:scale(0) rotate(-90deg)}}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;margin-top:3cqw}dl div{background:#33268a;border-radius:4cqw;padding:2cqw .5cqw}dt{font-size:max(13px,3.4cqw);color:#c9c4f5}dd{font:400 5.6cqw/1.2 var(--d);white-space:nowrap}
+#hud{position:absolute;inset:0;z-index:2;pointer-events:none;padding:2.4cqw 3cqw}
+.row{display:flex;align-items:center;gap:2.4cqw}#hf{width:17cqw;height:17cqw;border-radius:50%;background:#54b8ff;border:.8cqw solid #fff;box-shadow:0 0 0 .6cqw var(--ol);flex:none}
+#hl{font-size:5.4cqw;line-height:1;white-space:nowrap;display:block}#hst{font-size:4.2cqw;line-height:1;white-space:nowrap;display:block;margin-top:1cqw}
+.sc{flex:1;text-align:center;line-height:1}.sc small{font:800 max(13px,3.3cqw)/1.2 Cairo,Tahoma,sans-serif;text-shadow:0 1px 3px #000,0 0 5px #000;display:block}#hs{font:400 10cqw/1 var(--d);-webkit-text-stroke:1.4cqw var(--ol);paint-order:stroke fill}
+#hud .sq{pointer-events:auto}.r2{margin-top:2.4cqw}.pill{background:rgba(26,16,85,.86);border-radius:3cqw;padding:1.2cqw 2.6cqw;font-weight:800;font-size:max(13px,3.7cqw);line-height:1.4;white-space:nowrap}.dist{flex:1;position:relative;overflow:hidden;text-align:center}.dist span{position:relative}#bar{position:absolute;inset:0;background:#e0352f;transform-origin:right;transform:scaleX(0)}#cw.ok{background:#16824f}
+#pus{position:absolute;inset-inline-start:3cqw;top:35cqw;display:grid;gap:2cqw}#pus span{display:flex;align-items:center;gap:1.4cqw;font-size:8cqw}#pus i{width:18cqw;height:2.6cqw;border-radius:2cqw;background:rgba(26,16,85,.8);overflow:hidden;border:.4cqw solid #fff}#pus u{display:block;height:100%;background:#4be08a;transform-origin:right}
+#bhp{margin-top:2.4cqw;text-align:center}#bnm{font:400 5.4cqw/1.1 var(--d);text-shadow:0 0 6px #000,0 2px 0 var(--ol)}#bhp div{height:4cqw;border-radius:2cqw;background:rgba(26,16,85,.86);border:.6cqw solid #fff;overflow:hidden}#bb{display:block;height:100%;background:linear-gradient(#ff8ac2,#d0308c);transform-origin:right;transition:transform .25s}
+#toast{position:absolute;z-index:4;left:50%;top:27cqh;transform:translate(-50%,-14px);width:max-content;max-width:90cqw;text-align:center;font:400 6.4cqw/1.25 var(--d);background:var(--ol);color:#fff;border:.6cqw solid var(--sun);border-radius:4cqw;padding:2.4cqw 5cqw 1.8cqw;opacity:0;transition:.2s;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}#toast.lo{top:auto;bottom:2.5cqh}#hud.bf #pus{top:46cqw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" aria-label="لعبة جري"></canvas>
+  <div id="hud" hidden>
+    <div class="row"><canvas id="hf" width="150" height="150" aria-hidden="true"></canvas><div><span id="hl" role="img"></span><span id="hst"></span></div><div class="sc"><small>النقط</small><span id="hs"></span></div><button class="sq" data-a="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+    <div class="row r2"><div class="pill dist"><div id="bar"></div><span id="hd"></span></div><div class="pill" id="cw"><img class="ic" id="ci" alt="عملات"> <span id="hc"></span></div></div>
+    <div id="bhp" hidden><span id="bnm"></span><div><i id="bb"></i></div></div>
+    <div id="pus"></div>
+  </div>
+  <section class="scr" id="title"><div><h1>اجري<br>يا نجم!</h1><p id="hello"></p></div><nav><button class="btn" data-a="play" data-focus>يلا نلعب</button><div class="two"><button class="lnk snd" data-a="snd"></button><button class="lnk" id="edit" data-a="edit"></button></div></nav></section>
+  <section class="scr veil" id="prof" hidden><form class="card" id="pf"><h2>نورت اللعبة!</h2><label class="f" for="pname">اسمك إيه؟</label><input type="text" id="pname" maxlength="14" autocomplete="off" placeholder="الاسم"><fieldset><legend>ولد ولا بنت؟</legend><div class="gs"><label><input type="radio" name="g" value="m" id="gm">ولد</label><label><input type="radio" name="g" value="f" id="gf">بنت</label></div></fieldset><p id="perr" role="alert"></p><button class="btn" type="submit">يلا بينا</button><p class="sm">الاسم بيتحفظ على الجهاز ده بس</p></form></section>
+  <section class="scr" id="map" hidden><header><button class="sq" data-a="title" aria-label="الشاشة الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.500M6.500 10.500V19h11v-8.500"/></svg></button><h2>خريطة المستويات</h2><span id="tot"></span></header><div id="mapin"></div></section>
+  <section class="scr veil" id="intro" hidden><div class="card"><div id="in"></div><button class="btn" data-a="go" data-focus>يلا اجري</button><div class="two"><button class="lnk" data-a="map">الخريطة</button></div></div></section>
+  <section class="scr veil" id="pause" hidden><div class="card"><h2>استراحة</h2><button class="btn" data-a="resume" data-focus id="rs">نكمّل</button><button class="btn y" data-a="again">من الأول</button><button class="btn b" data-a="map">الخريطة</button><div class="two"><button class="lnk snd" data-a="snd"></button></div></div></section>
+  <section class="scr veil" id="win" hidden><div class="card"><canvas class="face" id="wf" width="340" height="340" aria-hidden="true"></canvas><h2 id="wt"></h2><div id="ws"></div><div id="wd"></div><button class="btn" data-a="next" id="nx" data-focus>المستوى الجاي</button><div class="two"><button class="lnk" data-a="again" id="wa"></button><button class="lnk" data-a="map">الخريطة</button></div></div></section>
+  <section class="scr veil" id="over" hidden><div class="card"><canvas class="face" id="of" width="340" height="340" aria-hidden="true"></canvas><h2 id="ot"></h2><p id="om" class="ln"></p><div id="od"></div><button class="btn" data-a="again" id="oa" data-focus></button><div class="two"><button class="lnk" data-a="map">الخريطة</button></div></div></section>
+  <div id="toast" role="status"></div>
+</main>
+<script src="art.js"></script>
+<script src="game.js"></script>
+<script>document.getElementById('ci').src = img('coin');</script>
+</body>
+</html>
